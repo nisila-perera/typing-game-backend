@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "typing-speed-app-backend"
+version = "0.1.0"
+description = "MVP FastAPI backend for the typing speed improvement platform for coders."
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+  "alembic>=1.14.0",
+  "cryptography>=42.0.0",
+  "fastapi>=0.115.0",
+  "passlib>=1.7.4",
+  "pydantic>=2.10.0",
+  "pydantic-settings>=2.7.0",
+  "PyMySQL>=1.1.1",
+  "python-multipart>=0.0.9",
+  "SQLAlchemy>=2.0.36",
+  "python-jose>=3.3.0",
+  "uvicorn>=0.34.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "httpx>=0.28.0",
+  "pytest>=8.3.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
